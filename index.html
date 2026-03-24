@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>점박이물범을 지켜주세요 — 환경운동연합</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       RESET & BASE
+    ============================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #1a2a3a;
+      background: #fff;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* ============================
+       CSS VARIABLES
+    ============================ */
+    :root {
+      --blue-deep: #0d4b8a;
+      --blue-mid: #1a74d4;
+      --blue-light: #4da6e8;
+      --blue-pale: #b8ddf5;
+      --blue-bg: #e8f4fd;
+      --orange: #f5793a;
+      --white: #ffffff;
+      --gray-light: #f5f7fa;
+      --gray-mid: #8a9bb0;
+      --text-dark: #1a2a3a;
+      --text-mid: #3d5166;
+      --shadow: 0 8px 32px rgba(13,75,138,0.12);
+      --radius: 16px;
+    }
+
+    /* ============================
+       FADE-IN ANIMATION
+    ============================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================
+       HEADER
+    ============================ */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: transparent;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+    }
+    #site-header.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(13,75,138,0.12);
+      padding: 12px 24px;
+    }
+    .header-logo {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+    #site-header.scrolled .header-logo { color: var(--blue-deep); }
+    .header-logo-dot {
+      width: 8px; height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+    .header-cta {
+      background: #fff;
+      color: var(--blue-deep);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    #site-header.scrolled .header-cta {
+      background: var(--blue-mid);
+      color: #fff;
+    }
+    .header-cta:hover { transform: translateY(-1px); }
+
+    /* ============================
+       MOBILE FIXED CTA
+    ============================ */
+    #mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 999;
+      background: var(--blue-mid);
+      padding: 14px 20px;
+      box-shadow: 0 -4px 20px rgba(13,75,138,0.2);
+    }
+    #mobile-cta button {
+      width: 100%;
+      background: #fff;
+      color: var(--blue-deep);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    @media (max-width: 768px) {
+      #mobile-cta { display: block; }
+      body { padding-bottom: 80px; }
+    }
+
+    /* ============================
+       SECTION WRAPPER
+    ============================ */
+    .section-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--text-dark);
+    }
+    .section-title em {
+      color: var(--blue-mid);
+      font-style: normal;
+    }
+    .section-title .highlight-red {
+      color: #e53935;
+      font-style: normal;
+    }
+    .section-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-top: 16px;
+    }
+
+    /* ============================
+       1. HERO SECTION
+    ============================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d4b8a 0%, #1a74d4 50%, #4da6e8 100%);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('hero-image.jpg');
+      background-size: cover;
+      background-position: center right;
+      opacity: 0.32;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px 24px 100px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #ff8a65;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+    .hero-title {
+      font-size: clamp(30px, 5.5vw, 56px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .hero-title span { color: #ffd54f; }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 19px);
+      color: rgba(255,255,255,0.88);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--blue-deep);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 36px;
+      border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.22); }
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 14px 22px;
+      text-align: center;
+      min-width: 100px;
+    }
+    .hero-stat-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.72);
+      margin-top: 3px;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.65);
+      font-size: 12px;
+      z-index: 2;
+    }
+    .scroll-arrow {
+      width: 28px; height: 28px;
+      border: 2px solid rgba(255,255,255,0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounceDown 1.8s ease-in-out infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ============================
+       2. 문제 인식 SECTION
+    ============================ */
+    #problem {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .problem-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .problem-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+      background: var(--blue-bg);
+    }
+    .problem-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .problem-quote {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.6;
+      border-left: 4px solid var(--blue-mid);
+      padding-left: 20px;
+      margin: 24px 0;
+    }
+    @media (max-width: 768px) {
+      .problem-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ============================
+       3. 개체수 감소 SECTION
+    ============================ */
+    #population {
+      padding: 96px 0;
+      background: linear-gradient(180deg, #1a3d6e 0%, #0d2b50 100%);
+      color: #fff;
+    }
+    .pop-title {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .pop-sub {
+      text-align: center;
+      color: rgba(255,255,255,0.68);
+      font-size: 15px;
+      margin-bottom: 56px;
+    }
+    .pop-chart { max-width: 700px; margin: 0 auto; }
+    .pop-bar-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 100px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .pop-year {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.65);
+      text-align: right;
+    }
+    .pop-bar-track {
+      height: 36px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pop-bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+    .pop-bar-fill.bar-1930 { background: linear-gradient(90deg, #4da6e8, #87ceeb); }
+    .pop-bar-fill.bar-1980 { background: linear-gradient(90deg, #f5793a, #ffa059); }
+    .pop-bar-fill.bar-now  { background: linear-gradient(90deg, #e53935, #ef5350); }
+    .pop-count { font-size: 15px; font-weight: 700; color: #fff; }
+    .pop-now-box {
+      background: rgba(229,57,53,0.14);
+      border: 1px solid rgba(229,57,53,0.38);
+      border-radius: 16px;
+      padding: 24px 32px;
+      text-align: center;
+      max-width: 400px;
+      margin: 48px auto 0;
+    }
+    .pop-now-num { font-size: 56px; font-weight: 900; color: #ef5350; }
+    .pop-now-label { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* ============================
+       4. 위협 요인 SECTION
+    ============================ */
+    #threats {
+      padding: 96px 0;
+      background: var(--blue-bg);
+    }
+    .threats-header { text-align: center; margin-bottom: 48px; }
+    .threats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .threat-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .threat-card:hover { transform: translateY(-6px); }
+    .threat-icon {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    .threat-icon.env  { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+    .threat-icon.fish { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+    .threat-icon.human{ background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .threat-name { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .threat-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+    @media (max-width: 768px) {
+      .threats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================
+       5. 모금 현황 SECTION
+    ============================ */
+    #fundraise {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .fund-box {
+      background: linear-gradient(135deg, #0d4b8a 0%, #1a74d4 100%);
+      border-radius: 28px;
+      padding: 48px 56px;
+      color: #fff;
+      box-shadow: 0 20px 60px rgba(13,75,138,0.25);
+    }
+    .fund-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .fund-title { font-size: 22px; font-weight: 900; }
+    .fund-dday {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .fund-dday-num { font-size: 28px; font-weight: 900; color: #ffd54f; }
+    .fund-amounts {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .fund-amount-label { font-size: 12px; color: rgba(255,255,255,0.62); margin-bottom: 4px; }
+    .fund-amount-value { font-size: 24px; font-weight: 900; }
+    .fund-amount-value.achieved { color: #ffd54f; font-size: 32px; }
+    .fund-progress-track {
+      height: 12px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .fund-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ffd54f, #ffab40);
+      border-radius: 6px;
+      width: 0;
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fund-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    .fund-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .fund-stat { display: flex; align-items: center; gap: 8px; }
+    .fund-stat-icon { font-size: 18px; }
+    .fund-stat-text { font-size: 14px; }
+    .fund-stat-text strong { font-weight: 700; }
+    @media (max-width: 768px) {
+      .fund-box { padding: 32px 24px; }
+      .fund-amounts { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ============================
+       6. 해양보호구역 (해법) SECTION
+    ============================ */
+    #solution {
+      padding: 96px 0;
+      background: linear-gradient(180deg, #e8f4fd 0%, #f0f8ff 100%);
+    }
+    .solution-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .solution-map {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #b8ddf5, #7bb8e8);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+    }
+    .solution-map-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(13,75,138,0.82);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .solution-points { list-style: none; margin-top: 28px; }
+    .solution-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .solution-point:last-child { border-bottom: none; }
+    .solution-point-icon {
+      width: 36px; height: 36px;
+      background: var(--blue-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .solution-point-text { font-size: 15px; line-height: 1.7; color: var(--text-mid); }
+    .solution-point-text strong { color: var(--text-dark); font-weight: 700; }
+    @media (max-width: 768px) {
+      .solution-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ============================
+       7. 후원하기 SECTION
+    ============================ */
+    #donate {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .donate-inner { max-width: 640px; margin: 0 auto; }
+    .donate-title { font-size: clamp(22px, 3.5vw, 34px); font-weight: 900; text-align: center; margin-bottom: 8px; }
+    .donate-sub { font-size: 15px; color: var(--text-mid); text-align: center; margin-bottom: 40px; }
+    .amount-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .amount-tab {
+      flex: 1;
+      min-width: calc(33% - 8px);
+      padding: 14px 8px;
+      border: 2px solid #e0eaf4;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-mid);
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .amount-tab.active {
+      border-color: var(--blue-mid);
+      background: var(--blue-bg);
+      color: var(--blue-deep);
+    }
+    .amount-tab:hover { border-color: var(--blue-light); }
+    .amount-custom-wrap { position: relative; margin-bottom: 20px; }
+    .amount-custom {
+      width: 100%;
+      padding: 16px 60px 16px 20px;
+      border: 2px solid #e0eaf4;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .amount-custom:focus { border-color: var(--blue-mid); }
+    .amount-custom-unit {
+      position: absolute;
+      right: 20px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-mid);
+    }
+    .donate-type {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .donate-type-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #e0eaf4;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-mid);
+      transition: all 0.2s;
+    }
+    .donate-type-btn.active {
+      border-color: var(--blue-mid);
+      background: var(--blue-bg);
+      color: var(--blue-mid);
+    }
+    .donate-impact {
+      background: var(--blue-bg);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .donate-impact-icon { font-size: 28px; }
+    .donate-impact-text { font-size: 14px; line-height: 1.6; color: var(--text-mid); }
+    .donate-impact-text strong { color: var(--blue-deep); font-weight: 700; }
+    .btn-donate {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      color: #fff;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(26,116,212,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-donate:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,116,212,0.45); }
+    .donate-note { text-align: center; font-size: 12px; color: var(--gray-mid); margin-top: 14px; }
+
+    /* ============================
+       8. 활동 스토리 SECTION
+    ============================ */
+    #stories {
+      padding: 96px 0;
+      background: var(--gray-light);
+    }
+    .stories-header { text-align: center; margin-bottom: 48px; }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .story-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .story-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .story-thumb {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #b8ddf5, #7bb8e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .story-body { padding: 24px; }
+    .story-tag {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue-mid);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .story-title { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .story-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+    .story-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 12px;
+      color: var(--gray-mid);
+    }
+    @media (max-width: 768px) {
+      .stories-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================
+       9. 기부금 사용처 SECTION
+    ============================ */
+    #transparency {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .trans-header { text-align: center; margin-bottom: 48px; }
+    .trans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .donut-wrap {
+      width: 220px; height: 220px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .donut-svg { transform: rotate(-90deg); }
+    .donut-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .donut-center-num { font-size: 28px; font-weight: 900; color: var(--blue-deep); }
+    .donut-center-label { font-size: 11px; color: var(--gray-mid); }
+    .trans-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f4f8;
+    }
+    .trans-item:last-child { border-bottom: none; }
+    .trans-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .trans-label { flex: 1; font-size: 15px; font-weight: 500; }
+    .trans-pct { font-size: 16px; font-weight: 700; color: var(--blue-deep); }
+    .trans-bar-mini { width: 80px; height: 6px; background: #e8f0f8; border-radius: 3px; overflow: hidden; }
+    .trans-bar-mini-fill { height: 100%; border-radius: 3px; }
+    .trust-badges {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-bg);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue-deep);
+    }
+    @media (max-width: 768px) {
+      .trans-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================
+       10. FINAL CTA SECTION
+    ============================ */
+    #final-cta {
+      padding: 96px 0;
+      background: linear-gradient(135deg, #0d4b8a 0%, #1a74d4 60%, #4da6e8 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: repeating-linear-gradient(
+        45deg, transparent, transparent 40px,
+        rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px
+      );
+    }
+    .final-cta-content { position: relative; z-index: 1; }
+    .final-cta-seal { font-size: 72px; margin-bottom: 24px; }
+    .final-cta-title {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+    .final-cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .final-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff;
+      color: var(--blue-deep);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-3px); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.55);
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .final-supporters {
+      margin-top: 48px;
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      align-items: center;
+    }
+    .supporter-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-left: -10px;
+    }
+    .supporter-avatar:first-child { margin-left: 0; }
+    .supporters-text { margin-left: 16px; font-size: 14px; color: rgba(255,255,255,0.82); }
+    .supporters-text strong { color: #fff; font-size: 16px; }
+
+    /* ============================
+       11. FOOTER
+    ============================ */
+    #footer {
+      background: #0a1e35;
+      color: rgba(255,255,255,0.55);
+      padding: 56px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand-name { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .footer-brand-desc { font-size: 13px; line-height: 1.8; }
+    .footer-col-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.82); margin-bottom: 16px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-sns { display: flex; gap: 10px; margin-top: 20px; }
+    .footer-sns-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .footer-sns-btn:hover { background: rgba(255,255,255,0.14); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: rgba(255,255,255,0.38); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: #fff; }
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .final-cta-btns { flex-direction: column; align-items: center; }
+      .btn-white, .btn-outline-white { width: 100%; text-align: center; }
+    }
+
+    /* ============================
+       MODAL
+    ============================ */
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,0.48);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.22);
+      animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: var(--gray-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--gray-mid);
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: #e8edf3; }
+    .modal-title { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .modal-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; }
+    .modal-amount-display {
+      background: var(--blue-bg);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-amount-label { font-size: 13px; color: var(--text-mid); }
+    .modal-amount-value { font-size: 24px; font-weight: 900; color: var(--blue-deep); }
+    .modal-form label { display: block; font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .modal-form input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e0eaf4;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .modal-form input:focus { border-color: var(--blue-mid); }
+    .modal-terms { font-size: 12px; color: var(--gray-mid); margin-bottom: 20px; line-height: 1.6; }
+    .btn-modal-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px;
+      border-radius: 12px;
+      transition: transform 0.2s;
+    }
+    .btn-modal-submit:hover { transform: translateY(-2px); }
+
+    /* Focus styles for accessibility */
+    :focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       HEADER
+  ============================ -->
+  <header id="site-header" role="banner">
+    <div class="header-logo">
+      <div class="header-logo-dot" aria-hidden="true"></div>
+      환경운동연합
+    </div>
+    <button class="header-cta" onclick="openDonateModal()">후원하기 💙</button>
+  </header>
+
+  <!-- Mobile Fixed CTA -->
+  <div id="mobile-cta" role="complementary" aria-label="후원 고정 버튼">
+    <button onclick="openDonateModal()">🐾 점박이물범 후원하기</button>
+  </div>
+
+  <!-- ============================
+       1. HERO SECTION
+  ============================ -->
+  <section id="hero" aria-label="메인 히어로">
+    <div class="hero-bg" role="img" aria-label="점박이물범 배경 이미지"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in" aria-hidden="true">
+        <span class="hero-badge-dot"></span>
+        환경운동연합 · 2024 캠페인
+      </div>
+      <h1 class="hero-title fade-in fade-in-delay-1">
+        점박이물범의<br><span>마지막 휴식처</span>를<br>지켜주세요.
+      </h1>
+      <p class="hero-sub fade-in fade-in-delay-2">
+        8천 마리에서 이제 겨우 1천 마리,<br>
+        우리 바다의 유일한 물범을 위해<br>
+        단 1분의 서명으로 기적을 만들어주세요.
+      </p>
+      <div class="fade-in fade-in-delay-3">
+        <button class="btn-primary" onclick="openDonateModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          지금 후원하기
+        </button>
+      </div>
+      <div class="hero-stats fade-in fade-in-delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="hero-count">0명</div>
+          <div class="hero-stat-label">현재 서명자</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">D-<span id="hero-dday">-</span></div>
+          <div class="hero-stat-label">캠페인 마감</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">87%</div>
+          <div class="hero-stat-label">목표 달성</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>스크롤해서 더 보기</span>
+      <div class="scroll-arrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>
+      </div>
+    </div>
+    <!-- Wave divider -->
+    <div style="position:absolute;bottom:0;left:0;right:0;" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+        <path fill="#ffffff" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================
+       2. 문제 인식 SECTION
+  ============================ -->
+  <section id="problem">
+    <div class="section-wrap">
+      <div class="problem-inner">
+        <div class="problem-photo fade-in">
+          <img
+            src="hero-image.jpg"
+            alt="바위 위에서 쉬고 있는 점박이물범"
+            loading="lazy"
+          />
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <span class="section-label">우리가 모르는 사실</span>
+          <h2 class="section-title">
+            우리 바다에 <em>'물범'</em>이<br>산다는 사실,<br>알고 계셨나요?
+          </h2>
+          <blockquote class="problem-quote">
+            "점박이물범은 전 세계 18종의 물범 중<br>유일하게 우리나라에 서식하는 천연기념물입니다."
+          </blockquote>
+          <p class="section-desc">
+            백령도 연안을 주요 서식지로 삼는 점박이물범은
+            한국의 바다 생태계를 지키는 핵심 지표종입니다.
+            그러나 기후변화, 불법 어업, 해양 오염으로 인해
+            급격히 개체수가 줄어들고 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       3. 개체수 감소 SECTION
+  ============================ -->
+  <section id="population">
+    <div class="section-wrap">
+      <p class="section-label" style="display:block;text-align:center;background:rgba(255,255,255,0.14);color:#b8ddf5;">개체수 변화</p>
+      <h2 class="pop-title fade-in" style="margin-top:12px;">점박이물범이 사라지고 있어요</h2>
+      <p class="pop-sub fade-in fade-in-delay-1">1930년대 약 8,000마리 → 현재 약 1,000마리로 급감</p>
+      <div class="pop-chart fade-in fade-in-delay-2">
+        <div class="pop-bar-row">
+          <div class="pop-year">1930년대</div>
+          <div class="pop-bar-track">
+            <div class="pop-bar-fill bar-1930" data-width="100">8,000마리</div>
+          </div>
+          <div class="pop-count">8,000마리</div>
+        </div>
+        <div class="pop-bar-row">
+          <div class="pop-year">1980년대</div>
+          <div class="pop-bar-track">
+            <div class="pop-bar-fill bar-1980" data-width="37.5">3,000마리</div>
+          </div>
+          <div class="pop-count">3,000마리</div>
+        </div>
+        <div class="pop-bar-row">
+          <div class="pop-year">현재</div>
+          <div class="pop-bar-track">
+            <div class="pop-bar-fill bar-now" data-width="12.5">1,000마리</div>
+          </div>
+          <div class="pop-count" style="color:#ef5350;font-weight:900;">1,000마리</div>
+        </div>
+        <div class="pop-now-box fade-in fade-in-delay-3">
+          <div class="pop-now-num">1,000</div>
+          <div class="pop-now-label">현재 추정 개체수 (2024년 기준)</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:8px;">
+            1930년대 대비 <strong style="color:#ef5350;">87.5% 감소</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       4. 위협 요인 SECTION
+  ============================ -->
+  <section id="threats">
+    <div class="section-wrap">
+      <div class="threats-header fade-in">
+        <span class="section-label">왜 사라지고 있을까요?</span>
+        <h2 class="section-title" style="text-align:center;">
+          점박이물범이 <span class="highlight-red">멸종위기</span>에<br>처한 이유
+        </h2>
+        <p class="section-desc" style="text-align:center;max-width:540px;margin:0 auto;">
+          사람들로 인해 8,000마리가 넘던 개체수가 이제 단 1,000마리도 남지 않았어요.
+          하지만 아직 늦지 않았습니다.
+        </p>
+      </div>
+      <div class="threats-grid">
+        <div class="threat-card fade-in fade-in-delay-1">
+          <div class="threat-icon env" aria-hidden="true">🌊</div>
+          <h3 class="threat-name">환경오염</h3>
+          <p class="threat-desc">해양 플라스틱과 중금속 오염으로 점박이물범의 먹이원이 줄고 건강이 악화되고 있습니다.</p>
+        </div>
+        <div class="threat-card fade-in fade-in-delay-2">
+          <div class="threat-icon fish" aria-hidden="true">🎣</div>
+          <h3 class="threat-name">혼획 · 불법포획</h3>
+          <p class="threat-desc">어망에 걸리는 혼획 피해와 불법 포획이 지속적으로 발생하고 있습니다.</p>
+        </div>
+        <div class="threat-card fade-in fade-in-delay-3">
+          <div class="threat-icon human" aria-hidden="true">🏗️</div>
+          <h3 class="threat-name">서식지 위협</h3>
+          <p class="threat-desc">무분별한 개발과 관광으로 점박이물범의 휴식 공간이 사라지고 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave divider -->
+  <div aria-hidden="true" style="background:var(--blue-bg);margin-bottom:-1px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 50" preserveAspectRatio="none" style="display:block;width:100%;height:50px;transform:rotate(180deg);">
+      <path fill="#f5f7fa" d="M0,25 C360,50 720,0 1080,25 C1260,37.5 1350,12.5 1440,25 L1440,50 L0,50 Z"/>
+    </svg>
+  </div>
+
+  <!-- ============================
+       5. 해양보호구역 (해법) SECTION
+  ============================ -->
+  <section id="solution">
+    <div class="section-wrap">
+      <div class="solution-inner">
+        <div class="solution-map fade-in" aria-label="해양보호구역 지도" role="img">
+          🗺️
+          <div class="solution-map-label">백령도 해양보호구역 확대 예정 구역</div>
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <span class="section-label">해결책</span>
+          <h2 class="section-title">
+            멸종위기 점박이물범을 지키기 위해선<br>
+            <em>해양보호구역 확대</em>가 필요합니다
+          </h2>
+          <p class="section-desc">
+            전문가들은 점박이물범이 안전하게 살기 위해
+            '해양보호구역 확대'가 필수적이라고 말합니다.
+          </p>
+          <ul class="solution-points">
+            <li class="solution-point">
+              <div class="solution-point-icon" aria-hidden="true">✓</div>
+              <p class="solution-point-text"><strong>백령도 전체 연안</strong>을 해양보호구역으로 지정해 물범의 서식·번식 공간을 확보합니다.</p>
+            </li>
+            <li class="solution-point">
+              <div class="solution-point-icon" aria-hidden="true">✓</div>
+              <p class="solution-point-text"><strong>불법 어업 및 혼획</strong>을 방지하는 모니터링 시스템을 구축합니다.</p>
+            </li>
+            <li class="solution-point">
+              <div class="solution-point-icon" aria-hidden="true">✓</div>
+              <p class="solution-point-text"><strong>국제 협력</strong>을 통해 중국·러시아 측 서식지 보호도 함께 추진합니다.</p>
+            </li>
+            <li class="solution-point">
+              <div class="solution-point-icon" aria-hidden="true">✓</div>
+              <p class="solution-point-text"><strong>7,000톤 이상</strong>의 해양 쓰레기 수거와 정화 활동으로 서식 환경을 개선합니다.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       6. 모금 현황 SECTION
+  ============================ -->
+  <section id="fundraise">
+    <div class="section-wrap">
+      <div class="fund-box fade-in">
+        <div class="fund-header">
+          <div>
+            <p style="font-size:13px;opacity:0.65;margin-bottom:6px;">환경운동연합 · 2024 점박이물범 캠페인</p>
+            <h2 class="fund-title">🐾 함께라면 기적이 됩니다</h2>
+          </div>
+          <div class="fund-dday" role="timer" aria-label="캠페인 마감까지 남은 날">
+            <div style="font-size:11px;opacity:0.65;">마감까지</div>
+            <div class="fund-dday-num">D-<span id="dday-count">--</span></div>
+            <div style="font-size:11px;opacity:0.65;">2024.12.31</div>
+          </div>
+        </div>
+        <div class="fund-amounts">
+          <div>
+            <div class="fund-amount-label">현재 모금액</div>
+            <div class="fund-amount-value achieved" id="raised-amount">0원</div>
+          </div>
+          <div>
+            <div class="fund-amount-label">목표 금액</div>
+            <div class="fund-amount-value">5,000만원</div>
+          </div>
+          <div>
+            <div class="fund-amount-label">달성률</div>
+            <div class="fund-amount-value" id="pct-display">0%</div>
+          </div>
+        </div>
+        <div class="fund-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" aria-label="모금 달성률">
+          <div class="fund-progress-fill" id="fund-bar"></div>
+        </div>
+        <div class="fund-progress-label">
+          <span>0원</span>
+          <span>87% 달성</span>
+          <span>5,000만원</span>
+        </div>
+        <div class="fund-stats">
+          <div class="fund-stat">
+            <span class="fund-stat-icon">👥</span>
+            <span class="fund-stat-text"><strong id="donor-count">0</strong>명이 함께하고 있어요</span>
+          </div>
+          <div class="fund-stat">
+            <span class="fund-stat-icon">📅</span>
+            <span class="fund-stat-text">2024년 1월 1일 시작</span>
+          </div>
+          <div class="fund-stat">
+            <span class="fund-stat-icon">🏆</span>
+            <span class="fund-stat-text">환경부 공인 모금 캠페인</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       7. 후원하기 SECTION
+  ============================ -->
+  <section id="donate">
+    <div class="section-wrap">
+      <div class="donate-inner">
+        <div class="fade-in" style="text-align:center;margin-bottom:40px;">
+          <span class="section-label">후원하기</span>
+          <h2 class="donate-title">점박이물범을 편히 쉴 곳,<br>함께 지켜주세요</h2>
+          <p class="donate-sub">작은 후원이 쌓여 기적이 됩니다.<br>매달 정기 후원으로 더 큰 변화를 만들어주세요.</p>
+        </div>
+        <div class="donate-type fade-in" role="group" aria-label="후원 유형 선택">
+          <button class="donate-type-btn active" id="type-regular" onclick="setDonateType('regular')" aria-pressed="true">💙 정기후원 (매달)</button>
+          <button class="donate-type-btn" id="type-once" onclick="setDonateType('once')" aria-pressed="false">🎁 일시후원</button>
+        </div>
+        <div class="amount-tabs fade-in fade-in-delay-1" role="group" aria-label="후원 금액 선택">
+          <button class="amount-tab" onclick="selectAmount(10000, this)">1만원</button>
+          <button class="amount-tab active" onclick="selectAmount(30000, this)">3만원</button>
+          <button class="amount-tab" onclick="selectAmount(50000, this)">5만원</button>
+          <button class="amount-tab" onclick="selectAmount(100000, this)">10만원</button>
+          <button class="amount-tab" onclick="selectAmount(200000, this)">20만원</button>
+          <button class="amount-tab" onclick="selectAmount(0, this)">직접입력</button>
+        </div>
+        <div class="amount-custom-wrap fade-in fade-in-delay-2">
+          <input
+            type="number"
+            class="amount-custom"
+            id="amount-input"
+            value="30000"
+            min="1000"
+            step="1000"
+            aria-label="후원 금액 직접 입력"
+            oninput="updateImpact()"
+          />
+          <span class="amount-custom-unit">원</span>
+        </div>
+        <div class="donate-impact fade-in fade-in-delay-2" aria-live="polite">
+          <div class="donate-impact-icon" aria-hidden="true">🐾</div>
+          <div class="donate-impact-text" id="impact-text">
+            <strong>월 3만원</strong>이면 점박이물범 1마리의 한 달 생존 비용을 지원할 수 있어요.
+          </div>
+        </div>
+        <button class="btn-donate fade-in fade-in-delay-3" onclick="openDonateModal()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          지금 바로 후원하기
+        </button>
+        <p class="donate-note">🔒 모든 결제는 SSL 암호화로 안전하게 처리됩니다.<br>기부금 영수증이 자동으로 발급됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       8. 활동 스토리 SECTION
+  ============================ -->
+  <section id="stories">
+    <div class="section-wrap">
+      <div class="stories-header fade-in">
+        <span class="section-label">활동 스토리</span>
+        <h2 class="section-title" style="text-align:center;">우리가 함께한 변화들</h2>
+        <p class="section-desc" style="text-align:center;max-width:460px;margin:0 auto;">
+          환경운동연합은 오랫동안 점박이물범 보호를 위해 현장에서 활동해왔습니다.
+        </p>
+      </div>
+      <div class="stories-grid">
+        <article class="story-card fade-in fade-in-delay-1">
+          <div class="story-thumb" aria-hidden="true">🌊</div>
+          <div class="story-body">
+            <span class="story-tag">현장활동</span>
+            <h3 class="story-title">백령도 해양생태 정밀 조사 완료</h3>
+            <p class="story-desc">2024년 봄, 백령도 연안 30km 구역에 걸쳐 점박이물범 서식 현황을 조사했습니다. 총 312마리를 확인했습니다.</p>
+            <div class="story-meta"><span>2024.04.15</span><span>📖 자세히 보기</span></div>
+          </div>
+        </article>
+        <article class="story-card fade-in fade-in-delay-2">
+          <div class="story-thumb" aria-hidden="true">🏖️</div>
+          <div class="story-body">
+            <span class="story-tag">정화활동</span>
+            <h3 class="story-title">백령도 해변 쓰레기 7톤 수거 성공</h3>
+            <p class="story-desc">전국에서 모인 400명의 자원봉사자들과 함께 백령도 해변의 플라스틱 쓰레기 7.2톤을 수거했습니다.</p>
+            <div class="story-meta"><span>2024.03.22</span><span>📖 자세히 보기</span></div>
+          </div>
+        </article>
+        <article class="story-card fade-in fade-in-delay-3">
+          <div class="story-thumb" aria-hidden="true">🏛️</div>
+          <div class="story-body">
+            <span class="story-tag">정책활동</span>
+            <h3 class="story-title">해양보호구역 확대 청원 15만 서명 달성</h3>
+            <p class="story-desc">여러분의 서명이 힘이 됩니다. 15만 명의 서명으로 환경부와의 정책 협의를 이끌어냈습니다.</p>
+            <div class="story-meta"><span>2024.02.10</span><span>📖 자세히 보기</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       9. 기부금 사용처 SECTION
+  ============================ -->
+  <section id="transparency">
+    <div class="section-wrap">
+      <div class="trans-header fade-in">
+        <span class="section-label">투명한 기부</span>
+        <h2 class="section-title" style="text-align:center;">후원금은 이렇게 쓰입니다</h2>
+        <p class="section-desc" style="text-align:center;max-width:460px;margin:0 auto;">모든 후원금의 사용 내역을 투명하게 공개합니다.</p>
+      </div>
+      <div class="trans-grid">
+        <div class="fade-in">
+          <div class="donut-wrap" role="img" aria-label="기부금 사용처 도넛 차트: 현장보호 45%, 모니터링 25%, 정책활동 20%, 교육홍보 10%">
+            <svg class="donut-svg" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#1a74d4" stroke-width="40" stroke-dasharray="226.2 277.2" stroke-dashoffset="0"/>
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#4da6e8" stroke-width="40" stroke-dasharray="125.7 377.7" stroke-dashoffset="-226.2"/>
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#87ceeb" stroke-width="40" stroke-dasharray="100.5 402.9" stroke-dashoffset="-351.9"/>
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#b8ddf5" stroke-width="40" stroke-dasharray="50.3 453.1" stroke-dashoffset="-452.4"/>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-center-num">100%</div>
+              <div class="donut-center-label">후원금 전액</div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <div class="trans-item">
+            <div class="trans-dot" style="background:#1a74d4;" aria-hidden="true"></div>
+            <span class="trans-label">현장보호·구조 활동</span>
+            <div class="trans-bar-mini"><div class="trans-bar-mini-fill" style="width:45%;background:#1a74d4;"></div></div>
+            <span class="trans-pct">45%</span>
+          </div>
+          <div class="trans-item">
+            <div class="trans-dot" style="background:#4da6e8;" aria-hidden="true"></div>
+            <span class="trans-label">생태 모니터링·연구</span>
+            <div class="trans-bar-mini"><div class="trans-bar-mini-fill" style="width:25%;background:#4da6e8;"></div></div>
+            <span class="trans-pct">25%</span>
+          </div>
+          <div class="trans-item">
+            <div class="trans-dot" style="background:#87ceeb;" aria-hidden="true"></div>
+            <span class="trans-label">정책 활동·법제화</span>
+            <div class="trans-bar-mini"><div class="trans-bar-mini-fill" style="width:20%;background:#87ceeb;"></div></div>
+            <span class="trans-pct">20%</span>
+          </div>
+          <div class="trans-item">
+            <div class="trans-dot" style="background:#b8ddf5;" aria-hidden="true"></div>
+            <span class="trans-label">교육·홍보·운영</span>
+            <div class="trans-bar-mini"><div class="trans-bar-mini-fill" style="width:10%;background:#b8ddf5;"></div></div>
+            <span class="trans-pct">10%</span>
+          </div>
+          <div class="trust-badges">
+            <div class="trust-badge">🏛️ 환경부 인증</div>
+            <div class="trust-badge">📋 연간 회계감사</div>
+            <div class="trust-badge">🌐 공시 공개</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       10. FINAL CTA SECTION
+  ============================ -->
+  <section id="final-cta">
+    <div class="final-cta-bg" aria-hidden="true"></div>
+    <div class="section-wrap">
+      <div class="final-cta-content">
+        <div class="final-cta-seal fade-in" aria-hidden="true">🦭</div>
+        <h2 class="final-cta-title fade-in fade-in-delay-1">
+          점박이물범이 편히 쉴 곳,<br>해양보호구역을 확대할 수 있도록<br>서명에 동참해주세요!
+        </h2>
+        <p class="final-cta-sub fade-in fade-in-delay-2">
+          전국 캠페인 목표: 2030년까지 한반도 면적 30% 해양보호구역<br>
+          현재 한국의 해양보호구역은 단 <strong style="color:#ffd54f;">2.46%</strong>에 불과합니다.
+        </p>
+        <div class="final-cta-btns fade-in fade-in-delay-3">
+          <button class="btn-white" onclick="openDonateModal()">💙 지금 후원하기</button>
+          <button class="btn-outline-white" onclick="shareContent()">📢 캠페인 공유하기</button>
+        </div>
+        <div class="final-supporters fade-in fade-in-delay-4" aria-label="함께하는 후원자들">
+          <div class="supporter-avatar" aria-hidden="true">🧑</div>
+          <div class="supporter-avatar" aria-hidden="true">👩</div>
+          <div class="supporter-avatar" aria-hidden="true">👦</div>
+          <div class="supporter-avatar" aria-hidden="true">👧</div>
+          <div class="supporter-avatar" aria-hidden="true">🧓</div>
+          <div class="supporters-text">
+            <strong id="final-count">1,247</strong>명이 이미 함께하고 있어요
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       11. FOOTER
+  ============================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="section-wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">환경운동연합</div>
+          <p class="footer-brand-desc">
+            1993년 창립 이후 30년간 한국 환경 보호의 최전선에서 활동해온 시민환경단체입니다.
+            점박이물범을 비롯한 멸종위기 야생동물 보호와 해양생태계 보전을 위해 함께해주세요.
+          </p>
+          <div class="footer-sns" role="list" aria-label="SNS 링크">
+            <div class="footer-sns-btn" role="listitem" tabindex="0" aria-label="페이스북">📘</div>
+            <div class="footer-sns-btn" role="listitem" tabindex="0" aria-label="인스타그램">📷</div>
+            <div class="footer-sns-btn" role="listitem" tabindex="0" aria-label="유튜브">▶️</div>
+            <div class="footer-sns-btn" role="listitem" tabindex="0" aria-label="트위터">🐦</div>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">캠페인</p>
+          <ul class="footer-links">
+            <li><a href="#problem">캠페인 소개</a></li>
+            <li><a href="#fundraise">모금 현황</a></li>
+            <li><a href="#stories">활동 스토리</a></li>
+            <li><a href="#transparency">기부금 사용처</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">단체 정보</p>
+          <ul class="footer-links">
+            <li><a href="#">환경운동연합 소개</a></li>
+            <li><a href="#">연간보고서</a></li>
+            <li><a href="#">회계공시</a></li>
+            <li><a href="#">언론보도</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">후원 안내</p>
+          <ul class="footer-links">
+            <li><a href="#donate">후원하기</a></li>
+            <li><a href="#">기부금 영수증</a></li>
+            <li><a href="#">후원 해지</a></li>
+            <li><a href="#">자주묻는질문</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>서울시 종로구 필운대로 23 | 사업자등록번호 101-82-02819<br>ⓒ 2024 환경운동연합. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+          <a href="#">후원약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================
+       DONATION MODAL
+  ============================ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDonateModal()" aria-label="모달 닫기">✕</button>
+      <div style="font-size:32px;margin-bottom:12px;" aria-hidden="true">🦭</div>
+      <h2 class="modal-title" id="modal-title">점박이물범과 함께해요</h2>
+      <p class="modal-sub">소중한 후원 감사합니다. 아래 정보를 입력해주세요.</p>
+      <div class="modal-amount-display">
+        <span class="modal-amount-label">선택한 후원 금액</span>
+        <span class="modal-amount-value" id="modal-amount-val">30,000원</span>
+      </div>
+      <div class="modal-form">
+        <label for="modal-name">이름</label>
+        <input type="text" id="modal-name" placeholder="홍길동" autocomplete="name" />
+        <label for="modal-phone">연락처</label>
+        <input type="tel" id="modal-phone" placeholder="010-0000-0000" autocomplete="tel" />
+        <label for="modal-email">이메일 (영수증 수신)</label>
+        <input type="email" id="modal-email" placeholder="example@email.com" autocomplete="email" />
+      </div>
+      <p class="modal-terms">
+        후원 버튼을 클릭하면 <a href="#" style="color:var(--blue-mid);">이용약관</a> 및
+        <a href="#" style="color:var(--blue-mid);">개인정보처리방침</a>에 동의하는 것으로 간주됩니다.
+        기부금 영수증은 입력하신 이메일로 자동 발송됩니다.
+      </p>
+      <button class="btn-modal-submit" onclick="submitDonation()">💙 후원 완료하기</button>
+    </div>
+  </div>
+
+  <!-- ============================
+       VANILLA JS
+  ============================ -->
+  <script>
+    'use strict';
+
+    // ─── State ───────────────────────────────────
+    let selectedAmount = 30000;
+    let donateType = 'regular';
+    let fundraiseAnimated = false;
+    let popAnimated = false;
+
+    // ─── Header scroll ───────────────────────────
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ─── D-Day countdown ─────────────────────────
+    function calcDDay() {
+      const deadline = new Date('2024-12-31T23:59:59');
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((deadline - now) / 86400000));
+      ['dday-count', 'hero-dday'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = diff;
+      });
+    }
+    calcDDay();
+    setInterval(calcDDay, 60000);
+
+    // ─── Count-up helper ─────────────────────────
+    function countUp(el, target, duration, formatter) {
+      if (!el) return;
+      const start = performance.now();
+      const run = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 4);
+        el.textContent = formatter(Math.floor(ease * target));
+        if (t < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }
+
+    // Hero supporter count
+    setTimeout(() => {
+      countUp(
+        document.getElementById('hero-count'),
+        1247, 2000,
+        v => v.toLocaleString('ko-KR') + '명'
+      );
+    }, 800);
+
+    // ─── Fundraise progress animation ────────────
+    function animateFundraise() {
+      if (fundraiseAnimated) return;
+      fundraiseAnimated = true;
+      const target = 43500000;
+      const pct = 87;
+      countUp(document.getElementById('raised-amount'), target, 1600,
+        v => v.toLocaleString('ko-KR') + '원');
+      countUp(document.getElementById('donor-count'), 1247, 1600,
+        v => v.toLocaleString('ko-KR'));
+      setTimeout(() => {
+        document.getElementById('fund-bar').style.width = pct + '%';
+        document.getElementById('pct-display').textContent = pct + '%';
+      }, 100);
+    }
+
+    // ─── Population bar animation ─────────────────
+    function animatePopBars() {
+      if (popAnimated) return;
+      popAnimated = true;
+      document.querySelectorAll('.pop-bar-fill').forEach(bar => {
+        const w = bar.dataset.width;
+        setTimeout(() => { bar.style.width = w + '%'; }, 100);
+      });
+    }
+
+    // ─── Intersection Observer ────────────────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    // Section-specific animation triggers
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) animateFundraise();
+    }, { threshold: 0.2 }).observe(document.getElementById('fundraise'));
+
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) animatePopBars();
+    }, { threshold: 0.2 }).observe(document.getElementById('population'));
+
+    // ─── Amount selection ─────────────────────────
+    function selectAmount(amount, btn) {
+      const input = document.getElementById('amount-input');
+      document.querySelectorAll('.amount-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (amount === 0) {
+        input.focus();
+        input.select();
+      } else {
+        selectedAmount = amount;
+        input.value = amount;
+        updateImpact();
+      }
+    }
+
+    function updateImpact() {
+      const val = parseInt(document.getElementById('amount-input').value) || 0;
+      selectedAmount = val;
+      const text = document.getElementById('impact-text');
+      const fmt = val.toLocaleString('ko-KR');
+      if (val >= 100000) {
+        text.innerHTML = `<strong>${fmt}원</strong>이면 점박이물범 구조 캠프를 하루 운영할 수 있어요.`;
+      } else if (val >= 50000) {
+        text.innerHTML = `<strong>${fmt}원</strong>이면 백령도 해양 모니터링 장비 유지비를 지원할 수 있어요.`;
+      } else if (val >= 30000) {
+        text.innerHTML = `<strong>${fmt}원</strong>이면 점박이물범 1마리의 한 달 생존 비용을 지원할 수 있어요.`;
+      } else if (val >= 10000) {
+        text.innerHTML = `<strong>${fmt}원</strong>이면 해양 정화 물품 구입에 보탬이 됩니다.`;
+      } else if (val > 0) {
+        text.innerHTML = `<strong>${fmt}원</strong>의 소중한 마음이 큰 변화를 만듭니다.`;
+      }
+    }
+
+    // ─── Donate type toggle ───────────────────────
+    function setDonateType(type) {
+      donateType = type;
+      ['regular', 'once'].forEach(t => {
+        const btn = document.getElementById('type-' + t);
+        btn.classList.toggle('active', t === type);
+        btn.setAttribute('aria-pressed', t === type ? 'true' : 'false');
+      });
+    }
+
+    // ─── Modal ────────────────────────────────────
+    function openDonateModal() {
+      const val = selectedAmount || 30000;
+      document.getElementById('modal-amount-val').textContent =
+        val.toLocaleString('ko-KR') + '원' + (donateType === 'regular' ? ' (매달)' : '');
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modal-name').focus();
+    }
+
+    function closeDonateModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeDonateModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDonateModal();
+    });
+
+    function submitDonation() {
+      const name  = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+      const email = document.getElementById('modal-email').value.trim();
+      if (!name || !phone || !email) {
+        alert('모든 항목을 입력해주세요.');
+        return;
+      }
+      closeDonateModal();
+      alert(`${name}님, 소중한 후원 감사합니다! 🦭\n기부금 영수증이 ${email}로 발송될 예정입니다.`);
+    }
+
+    // ─── Share ────────────────────────────────────
+    function shareContent() {
+      if (navigator.share) {
+        navigator.share({
+          title: '점박이물범을 지켜주세요 — 환경운동연합',
+          text: '8천 마리에서 이제 겨우 1천 마리, 우리 바다의 유일한 물범을 위해 서명해주세요!',
+          url: window.location.href
+        });
+      } else {
+        try {
+          navigator.clipboard.writeText(window.location.href);
+          alert('링크가 복사되었습니다! 주변에 공유해주세요.');
+        } catch {
+          alert('URL을 복사해서 공유해주세요!\n' + window.location.href);
+        }
+      }
+    }
+
+    // ─── Hero fade-in on load ─────────────────────
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#hero .fade-in').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 150 + 200);
+      });
+    });
+  </script>
+
+</body>
+</html>
